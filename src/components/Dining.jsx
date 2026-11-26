@@ -36,8 +36,8 @@ export default function Dining({ onOpenBooking }) {
           <AnimatedSection animation="fade-right">
             <div className="relative rounded-3xl overflow-hidden border border-slate-700/80 shadow-2xl group min-h-[300px] flex flex-col justify-end p-8">
               <img
-                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
-                alt="Surya Pride Family Dining"
+                src="/hotel-surya/zomato_hotel.jpg"
+                alt="Hotel Surya Pride Family Dining"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-royal-950 via-royal-950/70 to-transparent" />
@@ -57,8 +57,8 @@ export default function Dining({ onOpenBooking }) {
           <AnimatedSection animation="fade-left" delay={150}>
             <div className="relative rounded-3xl overflow-hidden border border-slate-700/80 shadow-2xl group min-h-[300px] flex flex-col justify-end p-8">
               <img
-                src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80"
-                alt="Surya Pride Executive Bar"
+                src="/hotel-surya/hero-bar.jpg"
+                alt="Hotel Surya Pride Executive Bar"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-royal-950 via-royal-950/70 to-transparent" />

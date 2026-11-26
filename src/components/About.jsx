@@ -36,13 +36,13 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          {/* Left Column: Visual Story Collage */}
+          {/* Left Column: Visual Story Collage with Authentic Hotel Photos */}
           <div className="lg:col-span-5 space-y-4">
             <AnimatedSection animation="fade-right">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700/60 group">
                 <img
-                  src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80"
-                  alt="Hotel Surya Pride Atmosphere"
+                  src="/hotel-surya/lobby-atrium.jpg"
+                  alt="Hotel Surya Pride Grand Atrium Lobby"
                   className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-royal-950 via-transparent to-transparent opacity-80" />
@@ -62,8 +62,8 @@ export default function About() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="rounded-xl overflow-hidden shadow border border-slate-800 relative group h-40">
                   <img
-                    src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80"
-                    alt="Delicious Dining"
+                    src="/hotel-surya/dining-table66.jpg"
+                    alt="Delicious Dining at Surya Pride"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-black/40 flex items-end p-2.5 text-xs font-medium text-amber-200">
@@ -72,8 +72,8 @@ export default function About() {
                 </div>
                 <div className="rounded-xl overflow-hidden shadow border border-slate-800 relative group h-40">
                   <img
-                    src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80"
-                    alt="Executive Bar"
+                    src="/hotel-surya/bar-arch.jpg"
+                    alt="Executive Bar at Surya Pride"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-black/40 flex items-end p-2.5 text-xs font-medium text-amber-200">

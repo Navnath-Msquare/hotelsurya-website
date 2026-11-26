@@ -34,7 +34,7 @@ export const roomCategories = [
     subTitle: "Ideal for Solo Travelers & Business Executives",
     price: "₹2,399",
     period: "per night + taxes",
-    image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1000&q=80",
+    image: "/hotel-surya/lobby-atrium.jpg",
     description: "Elegant, modern air-conditioned room tailored for solo travelers, business executives, and couples seeking premium comfort in the heart of Nanded.",
     features: ["Air Conditioning", "King Size Bed", "High-Speed Wi-Fi", "Smart LED TV", "Modern Attached Bath", "24/7 Hot Water", "Complimentary Toiletries", "Daily Housekeeping", "24/7 Room Service"],
     badge: "Most Popular"
@@ -45,7 +45,7 @@ export const roomCategories = [
     subTitle: "Spacious Luxury, Premium Ambience & Work Desk",
     price: "₹2,899",
     period: "per night + taxes",
-    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80",
+    image: "/hotel-surya/zomato_hotel.jpg",
     description: "Spacious luxury sanctuary featuring plush bedding, tasteful modern interiors, work desk, and ambient lighting for a restful stay.",
     features: ["Premium AC", "Custom King Mattress", "Fast Free Wi-Fi", "43\" HD Smart TV", "Tea/Coffee Maker", "Work Station & Seating", "Complimentary Mineral Water", "Premium Bath Linens", "Rapid Room Service"],
     badge: "Premium Comfort"
@@ -56,7 +56,7 @@ export const roomCategories = [
     subTitle: "Designed for Families & Hazur Sahib Pilgrims",
     price: "₹3,999",
     period: "per night + taxes",
-    image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+    image: "/hotel-surya/hero-bar.jpg",
     description: "Designed for families, pilgrims visiting Hazur Sahib, and group travelers. Offers generous living space, multiple sleeping arrangements, and hospitality.",
     features: ["Multiple Bedding Options", "Living & Seating Area", "Dual AC Controls", "High-Speed Wi-Fi", "Large Wardrobe", "Refrigerator / Minibar", "24-Hour Hot/Cold Water", "Priority Room Service", "Free Car Parking"],
     badge: "Ideal for Families"
@@ -104,43 +104,43 @@ export const hotelAmenities = [
 export const instagramPosts = [
   {
     id: 1,
-    imageUrl: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80",
-    caption: "Welcome to Hotel Surya Pride, Nanded. Experiencing luxury in the heart of the city. #HotelSuryaPride #NandedHotels",
+    imageUrl: "/hotel-surya/hero-bar.jpg",
+    caption: "Experience fine hospitality and luxury ambiance at Hotel Surya Pride Executive Bar & Lounge. #HotelSuryaPride #NandedHotels",
     likes: "420",
     comments: "32"
   },
   {
     id: 2,
-    imageUrl: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
-    caption: "Savor the royal flavours of our chef-special Murgh Malai Tikka and sizzling tandoori treats. #FineDining #NandedFoodies",
+    imageUrl: "/hotel-surya/dining-table66.jpg",
+    caption: "Savor the royal flavours of chef-special curries and sizzling tandoori treats on Table 66. #FineDining #SuryaPride",
     likes: "389",
     comments: "28"
   },
   {
     id: 3,
-    imageUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
-    caption: "Spacious and ambient family dining space. Create wonderful memories with your loved ones. #FamilyRestaurant",
+    imageUrl: "/hotel-surya/lobby-atrium.jpg",
+    caption: "Grand indoor atrium with fountain garden and serene atmosphere at Hotel Surya Pride, Nanded. #LuxuryStay #CollectorOfficeRoad",
     likes: "512",
     comments: "44"
   },
   {
     id: 4,
-    imageUrl: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80",
-    caption: "Unwind your evenings at our executive bar with curated cocktails and chilled beverages. #NightlifeNanded #SuryaPrideBar",
+    imageUrl: "/hotel-surya/bar-arch.jpg",
+    caption: "Unwind your evenings at our executive bar with curated cocktails, scotches and chilled brews. #NightlifeNanded #SuryaPrideBar",
     likes: "367",
     comments: "19"
   },
   {
     id: 5,
-    imageUrl: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
-    caption: "Celebrate your milestone birthdays, anniversaries and corporate meets in our Banquet Hall. #BanquetNanded",
+    imageUrl: "/hotel-surya/bar-table51.jpg",
+    caption: "Chilled beverages and relaxed table dining vibes on Table 51 at Hotel Surya Pride. Scan QR for instant digital menu. #SuryaPride",
     likes: "478",
     comments: "35"
   },
   {
     id: 6,
-    imageUrl: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
-    caption: "Peaceful sleep and spotless comfort guaranteed in every room. Book your stay today. #LuxuryStay #HazurSahibNanded",
+    imageUrl: "/hotel-surya/food-dish.jpg",
+    caption: "Authentic spicy regional delicacies and mouthwatering soups crafted with perfection. #FoodLovers #NandedHotels",
     likes: "614",
     comments: "52"
   }
