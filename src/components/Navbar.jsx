@@ -70,6 +70,7 @@ export default function Navbar() {
               className="p-2.5 rounded-xl text-slate-700 hover:text-blue-600 hover:bg-slate-100 transition-colors"
               aria-label="Toggle Navigation"
             >
+  
               {mobileMenuOpen ? <X className="w-6 h-6 text-blue-600" /> : <Menu className="w-6 h-6 text-slate-800" />}
             </button>
           </div>

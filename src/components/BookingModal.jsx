@@ -14,6 +14,10 @@ export default function BookingModal({ isOpen, onClose, initialType = 'stay' }) 
 
   if (!isOpen) return null;
 
+  const { contacts } = hotelInfo;
+  const targetPhoneRaw = bookingType === 'banquet' ? contacts.banquet.phoneRaw : contacts.reception.phoneRaw;
+  const targetPhoneFormatted = bookingType === 'banquet' ? contacts.banquet.phone : contacts.reception.phone;
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -39,7 +43,7 @@ export default function BookingModal({ isOpen, onClose, initialType = 'stay' }) 
     details += `-----------------------------------%0A`;
     details += `Please confirm reservation and tariff at the earliest.`;
 
-    window.open(`https://wa.me/${hotelInfo.phoneRaw}?text=${details}`, '_blank');
+    window.open(`https://wa.me/${targetPhoneRaw}?text=${details}`, '_blank');
     onClose();
   };
 
@@ -171,8 +175,8 @@ export default function BookingModal({ isOpen, onClose, initialType = 'stay' }) 
                     onChange={(e) => setSelectedRoomOrTable(e.target.value)}
                     className="w-full bg-royal-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                   >
-                    <option value="Deluxe Executive Room">Deluxe Executive</option>
-                    <option value="Super Deluxe Room">Super Deluxe</option>
+                    <option value="Deluxe Executive Room">Deluxe Executive Room</option>
+                    <option value="Super Deluxe Room">Super Deluxe Room</option>
                     <option value="Grand Family Suite">Grand Family Suite</option>
                   </select>
                 </div>
@@ -232,13 +236,13 @@ export default function BookingModal({ isOpen, onClose, initialType = 'stay' }) 
 
           {/* Quick Call Alternative */}
           <div className="pt-2 border-t border-slate-800 text-center">
-            <p className="text-xs text-slate-400 mb-2">Prefer speaking to our receptionist directly?</p>
+            <p className="text-xs text-slate-400 mb-2">Prefer speaking to our team directly?</p>
             <a
-              href={`tel:${hotelInfo.phoneRaw}`}
+              href={`tel:${targetPhoneRaw}`}
               className="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-semibold text-xs"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>Call Front Desk: {hotelInfo.formattedPhone}</span>
+              <span>Call Direct: {targetPhoneFormatted}</span>
             </a>
           </div>
         </div>

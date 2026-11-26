@@ -7,8 +7,8 @@ export default function Dining({ onOpenBooking }) {
   const [activeTab, setActiveTab] = useState('starters');
 
   const handleOrderOrReserve = (itemName) => {
-    const text = `Hello Hotel Surya Pride Restaurant, I would like to reserve a table / order: ${itemName || 'General Dining'}.`;
-    window.open(`https://wa.me/${hotelInfo.phoneRaw}?text=${encodeURIComponent(text)}`, '_blank');
+    const text = `Hello Hotel Surya Pride Restaurant, I would like to reserve a table / inquire about: ${itemName || 'Dining Menu'}.`;
+    window.open(`https://wa.me/${hotelInfo.contacts.reception.phoneRaw}?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   return (
@@ -111,7 +111,7 @@ export default function Dining({ onOpenBooking }) {
           </div>
         </div>
 
-        {/* Menu Items Grid (White Card Background) */}
+        {/* Menu Items Grid (White Card Background - Zero Prices) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {restaurantMenu[activeTab].map((item, idx) => (
             <AnimatedSection key={idx} animation="fade-up" delay={(idx % 3) * 100}>
@@ -131,9 +131,6 @@ export default function Dining({ onOpenBooking }) {
                         {item.name}
                       </h4>
                     </div>
-                    <span className="text-sm font-serif font-bold text-blue-700 whitespace-nowrap">
-                      {item.price}
-                    </span>
                   </div>
 
                   <p className="text-xs text-slate-600 leading-relaxed mb-4">
@@ -141,17 +138,17 @@ export default function Dining({ onOpenBooking }) {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                  <span className="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
+                <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                  <span className="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md">
                     {item.tag}
                   </span>
 
                   <button
                     onClick={() => handleOrderOrReserve(item.name)}
-                    className="text-xs font-bold text-slate-700 hover:text-blue-700 flex items-center gap-1 transition-colors"
+                    className="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1 hover:underline underline-offset-2"
                   >
-                    <MessageCircle className="w-3.5 h-3.5 text-blue-600" />
-                    <span>Reserve Table</span>
+                    <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Inquire / Reserve</span>
                   </button>
                 </div>
               </div>
@@ -159,33 +156,25 @@ export default function Dining({ onOpenBooking }) {
           ))}
         </div>
 
-        {/* Table Reservation CTA Banner */}
-        <div className="mt-14 bg-gradient-to-r from-royal-950 via-royal-900 to-royal-950 border border-amber-500/30 rounded-3xl p-8 sm:p-10 text-center max-w-4xl mx-auto shadow-2xl">
-          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-2">
-            Planning a Dinner with Family or Friends in Nanded?
-          </h3>
-          <p className="text-slate-300 text-sm max-w-xl mx-auto mb-6">
-            Reserve your table in advance to avoid waiting, especially during weekends & holidays.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={() => onOpenBooking('dining')}
-              className="gold-gradient-bg text-royal-950 font-bold px-7 py-3 rounded-xl shadow-lg hover:shadow-amber-500/25 active:scale-95 transition-all text-sm flex items-center gap-2"
-            >
-              <Utensils className="w-4 h-4" />
-              <span>Reserve Table Now</span>
-            </button>
-
-            <a
-              href={`tel:${hotelInfo.phoneRaw}`}
-              className="bg-royal-900 border border-slate-700 hover:border-amber-400 text-white font-semibold px-6 py-3 rounded-xl text-sm flex items-center gap-2 transition-colors"
-            >
-              <Phone className="w-4 h-4 text-amber-400" />
-              <span>Call: {hotelInfo.formattedPhone}</span>
-            </a>
+        {/* Bottom Dining CTA Banner */}
+        <AnimatedSection animation="fade-up" delay={200}>
+          <div className="mt-12 bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm text-left">
+            <div>
+              <p className="text-sm font-bold text-slate-900">Food & Bar Timing: 11:00 AM – 11:30 PM (Daily)</p>
+              <p className="text-xs text-slate-600">Special table arrangements available for family dinners, birthdays, and executive meetings.</p>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                onClick={() => handleOrderOrReserve('Table Reservation')}
+                className="gold-gradient-bg text-royal-950 font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 hover:shadow-lg transition-transform active:scale-95"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Book Table on WhatsApp</span>
+              </button>
+            </div>
           </div>
-        </div>
+        </AnimatedSection>
+
       </div>
     </section>
   );

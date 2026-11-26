@@ -5,8 +5,8 @@ import { Check, Phone, MessageSquare, Sparkles, Shield, Wifi, Tv, Wind } from 'l
 
 export default function Rooms({ onOpenBooking }) {
   const handleBookRoomWhatsApp = (roomTitle) => {
-    const text = `Hello Hotel Surya Pride, I want to book the *${roomTitle}*. Please share available dates, tariff details, and confirm the reservation.`;
-    window.open(`https://wa.me/${hotelInfo.phoneRaw}?text=${encodeURIComponent(text)}`, '_blank');
+    const text = `Hello Hotel Surya Pride, I want to inquire about availability and reserve the *${roomTitle}*. Please share room details and tariff.`;
+    window.open(`https://wa.me/${hotelInfo.contacts.reception.phoneRaw}?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   return (
@@ -35,7 +35,7 @@ export default function Rooms({ onOpenBooking }) {
               <div
                 className="h-full bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:border-blue-400 transition-all duration-300 flex flex-col group text-left"
               >
-                {/* Image Container with Badges */}
+                {/* Image Container with Badges (Zero Price, Pristine Guest Room Photos) */}
                 <div className="relative h-64 overflow-hidden">
                   <img
                     src={room.image}
@@ -44,17 +44,14 @@ export default function Rooms({ onOpenBooking }) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
                   
-                  {/* Badge */}
+                  {/* Category Badge */}
                   <div className="absolute top-4 left-4 bg-amber-500 text-royal-950 font-bold text-xs uppercase px-3 py-1 rounded-full shadow-md tracking-wider">
                     {room.badge}
                   </div>
 
-                  {/* Price pill */}
-                  <div className="absolute bottom-4 left-4 bg-royal-950/90 border border-slate-700/80 backdrop-blur-md px-3.5 py-1.5 rounded-xl">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-xl font-serif font-bold text-amber-400">{room.price}</span>
-                      <span className="text-[11px] text-slate-300">{room.period}</span>
-                    </div>
+                  {/* Quality Pill */}
+                  <div className="absolute bottom-4 left-4 bg-royal-950/90 border border-slate-700/80 backdrop-blur-md px-3 py-1 rounded-xl">
+                    <span className="text-xs font-semibold text-amber-400">Executive AC Room</span>
                   </div>
                 </div>
 
@@ -91,15 +88,15 @@ export default function Rooms({ onOpenBooking }) {
                       className="gold-gradient-bg text-royal-950 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 hover:shadow-lg transition-transform active:scale-95"
                     >
                       <MessageSquare className="w-4 h-4" />
-                      <span>WhatsApp</span>
+                      <span>Inquire Tariff</span>
                     </button>
 
                     <a
-                      href={`tel:${hotelInfo.phoneRaw}`}
+                      href={`tel:${hotelInfo.contacts.reception.phoneRaw}`}
                       className="bg-slate-100 border border-slate-300 text-slate-800 hover:bg-slate-200 hover:text-blue-700 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <Phone className="w-4 h-4 text-blue-700" />
-                      <span>Call Desk</span>
+                      <span>Call Reception</span>
                     </a>
                   </div>
                 </div>
@@ -125,7 +122,7 @@ export default function Rooms({ onOpenBooking }) {
               onClick={() => onOpenBooking()}
               className="shrink-0 text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-800 underline underline-offset-4"
             >
-              Need customized corporate or group tariff? Contact us &rarr;
+              Need customized corporate or group stay? Contact us &rarr;
             </button>
           </div>
         </AnimatedSection>

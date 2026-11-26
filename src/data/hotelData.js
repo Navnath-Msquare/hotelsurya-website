@@ -4,6 +4,26 @@ export const hotelInfo = {
   phone: "+91 96076 66880",
   formattedPhone: "+91 96076 66880",
   phoneRaw: "919607666880",
+  contacts: {
+    reception: {
+      label: "Reception",
+      phone: "+91 96076 66880",
+      phoneRaw: "919607666880",
+      desc: "24/7 Front Desk & Stay Reservations"
+    },
+    manager: {
+      label: "Manager",
+      phone: "+91 81033 64628",
+      phoneRaw: "918103364628",
+      desc: "Guest Assistance & Property Operations"
+    },
+    banquet: {
+      label: "Banquet & Other Corporate Bookings",
+      phone: "+91 96040 70999",
+      phoneRaw: "919604070999",
+      desc: "Hall Booking, Conferences & Events"
+    }
+  },
   email: "info@hotelsuryapride.com",
   instagramUrl: "https://www.instagram.com/hotelsuryapride",
   instagramHandle: "@hotelsuryapride",
@@ -32,9 +52,7 @@ export const roomCategories = [
     id: "deluxe-ac",
     title: "Deluxe Executive Room",
     subTitle: "Ideal for Solo Travelers & Business Executives",
-    price: "₹2,399",
-    period: "per night + taxes",
-    image: "/hotel-surya/lobby-atrium.jpg",
+    image: "/hotel-surya/room-deluxe.jpg",
     description: "Elegant, modern air-conditioned room tailored for solo travelers, business executives, and couples seeking premium comfort in the heart of Nanded.",
     features: ["Air Conditioning", "King Size Bed", "High-Speed Wi-Fi", "Smart LED TV", "Modern Attached Bath", "24/7 Hot Water", "Complimentary Toiletries", "Daily Housekeeping", "24/7 Room Service"],
     badge: "Most Popular"
@@ -43,9 +61,7 @@ export const roomCategories = [
     id: "super-deluxe",
     title: "Super Deluxe Room",
     subTitle: "Spacious Luxury, Premium Ambience & Work Desk",
-    price: "₹2,899",
-    period: "per night + taxes",
-    image: "/hotel-surya/zomato_hotel.jpg",
+    image: "/hotel-surya/room-super-deluxe.jpg",
     description: "Spacious luxury sanctuary featuring plush bedding, tasteful modern interiors, work desk, and ambient lighting for a restful stay.",
     features: ["Premium AC", "Custom King Mattress", "Fast Free Wi-Fi", "43\" HD Smart TV", "Tea/Coffee Maker", "Work Station & Seating", "Complimentary Mineral Water", "Premium Bath Linens", "Rapid Room Service"],
     badge: "Premium Comfort"
@@ -54,9 +70,7 @@ export const roomCategories = [
     id: "family-suite",
     title: "Grand Family Suite",
     subTitle: "Designed for Families & Hazur Sahib Pilgrims",
-    price: "₹3,999",
-    period: "per night + taxes",
-    image: "/hotel-surya/hero-bar.jpg",
+    image: "/hotel-surya/room-family-suite.jpg",
     description: "Designed for families, pilgrims visiting Hazur Sahib, and group travelers. Offers generous living space, multiple sleeping arrangements, and hospitality.",
     features: ["Multiple Bedding Options", "Living & Seating Area", "Dual AC Controls", "High-Speed Wi-Fi", "Large Wardrobe", "Refrigerator / Minibar", "24-Hour Hot/Cold Water", "Priority Room Service", "Free Car Parking"],
     badge: "Ideal for Families"
@@ -65,28 +79,28 @@ export const roomCategories = [
 
 export const restaurantMenu = {
   starters: [
-    { name: "Murgh Malai Tikka", desc: "Chef's signature tender chicken morsels marinated in cream, cheese, and subtle aromatic spices.", price: "₹320", tag: "Chef's Special", veg: false },
-    { name: "Surya Pride Special Kebab", desc: "House secret spiced succulent chicken skewers roasted to perfection in the clay tandoor.", price: "₹340", tag: "Bestseller", veg: false },
-    { name: "Tandoori Chicken Platter", desc: "Full roasted whole chicken tossed with house spices, served with mint dip & laccha pyaaz.", price: "₹450", tag: "Popular", veg: false },
-    { name: "Paneer Malai Tikka", desc: "Soft cottage cheese cubes infused in fresh cream, cardamoms, and char-grilled with bell peppers.", price: "₹280", tag: "Pure Veg", veg: true },
-    { name: "Crispy Corn & Veg Salt-Pepper", desc: "Golden sweet corn kernels and farm vegetables tossed with garlic and crushed black pepper.", price: "₹240", tag: "Pure Veg", veg: true },
-    { name: "Chicken Crispy Chilly", desc: "Indo-Chinese crunchy fried chicken strips glazed in spicy oriental garlic sauce.", price: "₹290", tag: "Spicy", veg: false }
+    { name: "Murgh Malai Tikka", desc: "Chef's signature tender chicken morsels marinated in cream, cheese, and subtle aromatic spices.", tag: "Chef's Special", veg: false },
+    { name: "Surya Pride Special Kebab", desc: "House secret spiced succulent chicken skewers roasted to perfection in the clay tandoor.", tag: "Bestseller", veg: false },
+    { name: "Tandoori Chicken Platter", desc: "Full roasted whole chicken tossed with house spices, served with mint dip & laccha pyaaz.", tag: "Popular", veg: false },
+    { name: "Paneer Malai Tikka", desc: "Soft cottage cheese cubes infused in fresh cream, cardamoms, and char-grilled with bell peppers.", tag: "Pure Veg", veg: true },
+    { name: "Crispy Corn & Veg Salt-Pepper", desc: "Golden sweet corn kernels and farm vegetables tossed with garlic and crushed black pepper.", tag: "Pure Veg", veg: true },
+    { name: "Chicken Crispy Chilly", desc: "Indo-Chinese crunchy fried chicken strips glazed in spicy oriental garlic sauce.", tag: "Spicy", veg: false }
   ],
   mains: [
-    { name: "Butter Chicken Royale", desc: "Classic smoky shredded tandoori chicken cooked in rich velvety makhani butter-cashew gravy.", price: "₹360", tag: "Bestseller", veg: false },
-    { name: "Surya Pride Handi Chicken", desc: "Slow-cooked country chicken prepared with traditional Marathwada & Maharashtrian spices.", price: "₹380", tag: "Local Favorite", veg: false },
-    { name: "Paneer Butter Masala", desc: "Fresh cottage cheese bathed in mildly sweet and rich tomato-butter gravy.", price: "₹290", tag: "Pure Veg", veg: true },
-    { name: "Veg Kolhapuri Special", desc: "Mixed seasonal vegetables cooked in authentic zesty, spicy Kolhapuri red masala.", price: "₹260", tag: "Spicy Veg", veg: true },
-    { name: "Dal Tadka Punjabi", desc: "Yellow lentils tempered with ghee, cumin seeds, garlic, and fresh coriander.", price: "₹210", tag: "Pure Veg", veg: true },
-    { name: "Dum Biryani (Chicken / Mutton)", desc: "Long-grain basmati rice layered with marinated meat, saffron milk, and aromatic potli spices.", price: "₹340", tag: "Must Try", veg: false }
+    { name: "Butter Chicken Royale", desc: "Classic smoky shredded tandoori chicken cooked in rich velvety makhani butter-cashew gravy.", tag: "Bestseller", veg: false },
+    { name: "Surya Pride Handi Chicken", desc: "Slow-cooked country chicken prepared with traditional Marathwada & Maharashtrian spices.", tag: "Local Favorite", veg: false },
+    { name: "Paneer Butter Masala", desc: "Fresh cottage cheese bathed in mildly sweet and rich tomato-butter gravy.", tag: "Pure Veg", veg: true },
+    { name: "Veg Kolhapuri Special", desc: "Mixed seasonal vegetables cooked in authentic zesty, spicy Kolhapuri red masala.", tag: "Spicy Veg", veg: true },
+    { name: "Dal Tadka Punjabi", desc: "Yellow lentils tempered with ghee, cumin seeds, garlic, and fresh coriander.", tag: "Pure Veg", veg: true },
+    { name: "Dum Biryani (Chicken / Mutton)", desc: "Long-grain basmati rice layered with marinated meat, saffron milk, and aromatic potli spices.", tag: "Must Try", veg: false }
   ],
   bar: [
-    { name: "Signature Surya Sunset Cocktail", desc: "Vodka infused with orange zest, passion fruit cordial, and a dash of grenadine.", price: "₹350", tag: "Cocktail", veg: false },
-    { name: "Classic Long Island Iced Tea (LIIT)", desc: "5 white spirits with lemon juice and cola splash. Refreshing and potent.", price: "₹450", tag: "Premium", veg: false },
-    { name: "Whiskey & Scotch Collection", desc: "Single Malts, Blended Scotches, and Premium Indian Whiskies served with choices of mixers.", price: "Menu Rate", tag: "Spirits", veg: false },
-    { name: "Chilled Draught & Bottled Beers", desc: "Wide selection of Indian and imported lagers, wheat beers, and strong brews.", price: "Menu Rate", tag: "Chilled Beer", veg: false },
-    { name: "Blue Lagoon Mocktail", desc: "Curacao syrup, fresh lemon, mint, and soda. Non-alcoholic family favorite.", price: "₹180", tag: "Mocktail", veg: true },
-    { name: "Virgin Mojito", desc: "Crushed fresh mint, lime wedges, cane sugar, and chilled sparkling soda.", price: "₹160", tag: "Mocktail", veg: true }
+    { name: "Signature Surya Sunset Cocktail", desc: "Vodka infused with orange zest, passion fruit cordial, and a dash of grenadine.", tag: "Cocktail", veg: false },
+    { name: "Classic Long Island Iced Tea (LIIT)", desc: "5 white spirits with lemon juice and cola splash. Refreshing and potent.", tag: "Premium", veg: false },
+    { name: "Whiskey & Scotch Collection", desc: "Single Malts, Blended Scotches, and Premium Indian Whiskies served with choices of mixers.", tag: "Spirits", veg: false },
+    { name: "Chilled Draught & Bottled Beers", desc: "Wide selection of Indian and imported lagers, wheat beers, and strong brews.", tag: "Chilled Beer", veg: false },
+    { name: "Blue Lagoon Mocktail", desc: "Curacao syrup, fresh lemon, mint, and soda. Non-alcoholic family favorite.", tag: "Mocktail", veg: true },
+    { name: "Virgin Mojito", desc: "Crushed fresh mint, lime wedges, cane sugar, and chilled sparkling soda.", tag: "Mocktail", veg: true }
   ]
 };
 

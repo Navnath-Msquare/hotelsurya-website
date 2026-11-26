@@ -4,9 +4,12 @@ import AnimatedSection from './AnimatedSection';
 import { Sparkles, Users, Award, Calendar, Phone, CheckCircle2 } from 'lucide-react';
 
 export default function Banquet({ onOpenBooking }) {
+  const banquetPhoneRaw = hotelInfo.contacts.banquet.phoneRaw;
+  const banquetPhoneFormatted = hotelInfo.contacts.banquet.phone;
+
   const handleBanquetInquiry = () => {
     const text = `Hello Hotel Surya Pride Banquet Team, I am planning an event/celebration in Nanded. Please provide hall availability, guest packages, and catering menu options.`;
-    window.open(`https://wa.me/${hotelInfo.phoneRaw}?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/${banquetPhoneRaw}?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   return (
@@ -49,35 +52,48 @@ export default function Banquet({ onOpenBooking }) {
                   ))}
                 </div>
 
+                {/* Direct Booking Desk Highlight */}
+                <div className="bg-royal-900/90 border border-amber-500/30 rounded-2xl p-4 text-xs sm:text-sm text-slate-200">
+                  <p className="text-amber-400 font-bold uppercase tracking-wider text-[11px] mb-1">
+                    Direct Banquet & Corporate Inquiries:
+                  </p>
+                  <p className="text-white font-bold text-base sm:text-lg">
+                    {banquetPhoneFormatted}
+                  </p>
+                  <p className="text-slate-400 text-xs mt-0.5">
+                    Connect directly with our Banquet Manager for dates, customized catering, and package inquiries.
+                  </p>
+                </div>
+
                 {/* Actions */}
-                <div className="flex flex-wrap items-center gap-4 pt-4">
+                <div className="flex flex-wrap items-center gap-4 pt-2">
                   <button
                     onClick={handleBanquetInquiry}
                     className="gold-gradient-bg text-royal-950 font-bold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-amber-500/25 active:scale-95 transition-all text-sm flex items-center gap-2"
                   >
                     <Calendar className="w-4 h-4" />
-                    <span>Inquire for Hall Booking</span>
+                    <span>Inquire on WhatsApp</span>
                   </button>
 
                   <a
-                    href={`tel:${hotelInfo.phoneRaw}`}
+                    href={`tel:${banquetPhoneRaw}`}
                     className="bg-royal-900 border border-slate-700 hover:border-amber-400 text-white font-semibold px-6 py-3.5 rounded-xl text-sm flex items-center gap-2 transition-colors"
                   >
                     <Phone className="w-4 h-4 text-amber-400" />
-                    <span>Call Banquet Desk</span>
+                    <span>Call Banquet: {banquetPhoneFormatted}</span>
                   </a>
                 </div>
               </div>
             </AnimatedSection>
           </div>
 
-          {/* Right Visual Collage */}
+          {/* Right Visual Collage - Grand Banquet Hall Photo */}
           <div className="lg:col-span-6 relative">
             <AnimatedSection animation="fade-left" delay={150}>
               <div className="relative rounded-3xl overflow-hidden border border-slate-700/80 shadow-2xl group">
                 <img
-                  src="/hotel-surya/lobby-atrium.jpg"
-                  alt="Hotel Surya Pride Atrium & Banquet Venue"
+                  src="/hotel-surya/banquet-grand-hall.jpg"
+                  alt="Hotel Surya Pride Grand Banquet Hall for Gatherings"
                   className="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-royal-950 via-transparent to-transparent opacity-90" />
@@ -88,7 +104,7 @@ export default function Banquet({ onOpenBooking }) {
                     <p className="text-base font-serif font-bold text-white">Up to 150 - 200 Guests</p>
                   </div>
                   <div className="px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-lg text-xs font-semibold">
-                    AC Banquet
+                    AC Banquet & Events
                   </div>
                 </div>
               </div>

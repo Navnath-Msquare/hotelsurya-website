@@ -1,9 +1,11 @@
 import React from 'react';
 import { hotelInfo } from '../data/hotelData';
-import { Phone, MapPin, Mail, ExternalLink, Clock } from 'lucide-react';
+import { Phone, MapPin, Mail, ExternalLink, Clock, UserCheck, Briefcase } from 'lucide-react';
 import InstagramIcon from './InstagramIcon';
 
 export default function Footer({ onOpenBooking }) {
+  const { contacts } = hotelInfo;
+
   return (
     <footer 
       className="bg-white text-slate-700 border-t border-slate-200 shadow-inner"
@@ -12,8 +14,8 @@ export default function Footer({ onOpenBooking }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           
-          {/* Brand Info with Bigger Logo */}
-          <div className="space-y-4">
+          {/* Brand Info with Logo */}
+          <div className="space-y-4 text-left">
             <div className="flex items-center gap-3.5">
               <img
                 src="/Logo 2.png"
@@ -32,7 +34,7 @@ export default function Footer({ onOpenBooking }) {
               Your premier destination for luxury lodging, delicious multi-cuisine family meals, fine bar spirits, and memorable events in Nanded.
             </p>
 
-            {/* Social & Contact Icons including Instagram */}
+            {/* Social & Contact Icons */}
             <div className="pt-2 flex items-center gap-3">
               <a
                 href={hotelInfo.instagramUrl}
@@ -55,9 +57,9 @@ export default function Footer({ onOpenBooking }) {
               </a>
 
               <a
-                href={`tel:${hotelInfo.phoneRaw}`}
+                href={`tel:${contacts.reception.phoneRaw}`}
                 className="w-9 h-9 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 flex items-center justify-center hover:scale-110 transition-all shadow-sm"
-                title="Call Desk"
+                title="Call Reception"
               >
                 <Phone className="w-4 h-4 text-blue-600" />
               </a>
@@ -65,7 +67,7 @@ export default function Footer({ onOpenBooking }) {
           </div>
 
           {/* Quick Links */}
-          <div>
+          <div className="text-left">
             <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">
               Quick Navigation
             </h4>
@@ -80,7 +82,7 @@ export default function Footer({ onOpenBooking }) {
           </div>
 
           {/* Timing & Hours */}
-          <div>
+          <div className="text-left">
             <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">
               Timings & Services
             </h4>
@@ -107,50 +109,59 @@ export default function Footer({ onOpenBooking }) {
             </ul>
           </div>
 
-          {/* Contact & Map Links */}
-          <div>
+          {/* Official Contact Directory */}
+          <div className="text-left">
             <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">
-              Contact & Directions
+              Contact Directory
             </h4>
             <ul className="space-y-3 text-xs text-slate-600">
+              {/* Reception */}
               <li className="flex items-start gap-2">
                 <Phone className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                 <div>
-                  <a href={`tel:${hotelInfo.phoneRaw}`} className="text-slate-900 hover:text-blue-700 font-bold block text-sm">
-                    {hotelInfo.formattedPhone}
+                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Reception:</span>
+                  <a href={`tel:${contacts.reception.phoneRaw}`} className="text-slate-900 hover:text-blue-700 font-bold block text-sm">
+                    {contacts.reception.phone}
                   </a>
-                  <span className="text-[11px] text-slate-500">24/7 Booking Helpline</span>
                 </div>
               </li>
 
+              {/* Manager */}
               <li className="flex items-start gap-2">
+                <UserCheck className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <div>
+                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Manager:</span>
+                  <a href={`tel:${contacts.manager.phoneRaw}`} className="text-slate-900 hover:text-amber-700 font-bold block text-sm">
+                    {contacts.manager.phone}
+                  </a>
+                </div>
+              </li>
+
+              {/* Banquet */}
+              <li className="flex items-start gap-2">
+                <Briefcase className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
+                <div>
+                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Banquet & Corporate:</span>
+                  <a href={`tel:${contacts.banquet.phoneRaw}`} className="text-slate-900 hover:text-purple-700 font-bold block text-sm">
+                    {contacts.banquet.phone}
+                  </a>
+                </div>
+              </li>
+
+              {/* Location link */}
+              <li className="flex items-start gap-2 pt-1">
                 <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-slate-800 font-medium block">{hotelInfo.address}</span>
+                  <span className="text-slate-800 font-medium block">Opp. Collector Office, Nanded</span>
                   <a
                     href={hotelInfo.googleShareUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-700 hover:underline inline-flex items-center gap-1 mt-1 font-bold"
+                    className="text-blue-700 hover:underline inline-flex items-center gap-1 mt-0.5 font-bold text-[11px]"
                   >
                     <span>View on Google Maps</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
-                </div>
-              </li>
-
-              <li className="flex items-start gap-2">
-                <InstagramIcon className="w-4 h-4 text-pink-600 shrink-0 mt-0.5" />
-                <div>
-                  <a
-                    href={hotelInfo.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-pink-600 hover:text-pink-700 font-bold block"
-                  >
-                    {hotelInfo.instagramHandle}
-                  </a>
-                  <span className="text-[11px] text-slate-500">Official Instagram Page</span>
                 </div>
               </li>
             </ul>
@@ -158,7 +169,7 @@ export default function Footer({ onOpenBooking }) {
 
         </div>
 
-        {/* Bottom Bar (Fully Responsive on All Devices) */}
+        {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center md:text-left">
           <p className="order-2 md:order-1">
             &copy; {new Date().getFullYear()} Hotel Surya Pride, Nanded. All Rights Reserved.
@@ -190,10 +201,10 @@ export default function Footer({ onOpenBooking }) {
             </a>
             <span className="text-slate-300 hidden sm:inline">&bull;</span>
             <a 
-              href={`tel:${hotelInfo.phoneRaw}`} 
+              href={`tel:${contacts.reception.phoneRaw}`} 
               className="text-blue-700 hover:text-blue-800 font-bold transition-colors"
             >
-              Call Desk
+              Call Reception
             </a>
           </div>
         </div>
