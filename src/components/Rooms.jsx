@@ -1,7 +1,13 @@
 import React from 'react';
 import { roomCategories, hotelInfo } from '../data/hotelData';
 import AnimatedSection from './AnimatedSection';
-import { Check, Phone, MessageSquare, Sparkles, Shield, Wifi, Tv, Wind } from 'lucide-react';
+import { Check, Phone, MessageSquare, BedDouble, Sparkles, Crown, Shield } from 'lucide-react';
+
+const roomIcons = {
+  'deluxe-ac': BedDouble,
+  'super-deluxe': Sparkles,
+  'family-suite': Crown
+};
 
 export default function Rooms({ onOpenBooking }) {
   const handleBookRoomWhatsApp = (roomTitle) => {
@@ -28,52 +34,52 @@ export default function Rooms({ onOpenBooking }) {
           </div>
         </AnimatedSection>
 
-        {/* Room Cards Grid (White Card Background) */}
+        {/* Room Cards Grid (No Images, Elegant Clean Card Layout) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {roomCategories.map((room, index) => (
-            <AnimatedSection key={room.id} animation="fade-up" delay={index * 140}>
-              <div
-                className="h-full bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:border-blue-400 transition-all duration-300 flex flex-col group text-left"
-              >
-                {/* Image Container with Badges (Zero Price, Pristine Guest Room Photos) */}
-                <div className="relative h-64 overflow-hidden">
-                  <img
-                    src={room.image}
-                    alt={room.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
-                  
-                  {/* Category Badge */}
-                  <div className="absolute top-4 left-4 bg-amber-500 text-royal-950 font-bold text-xs uppercase px-3 py-1 rounded-full shadow-md tracking-wider">
-                    {room.badge}
-                  </div>
+          {roomCategories.map((room, index) => {
+            const IconComponent = roomIcons[room.id] || BedDouble;
 
-                  {/* Quality Pill */}
-                  <div className="absolute bottom-4 left-4 bg-royal-950/90 border border-slate-700/80 backdrop-blur-md px-3 py-1 rounded-xl">
-                    <span className="text-xs font-semibold text-amber-400">Executive AC Room</span>
-                  </div>
-                </div>
+            return (
+              <AnimatedSection key={room.id} animation="fade-up" delay={index * 140}>
+                <div
+                  className="h-full bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-lg hover:shadow-2xl hover:border-blue-400 transition-all duration-300 flex flex-col justify-between group text-left relative overflow-hidden"
+                >
+                  {/* Top Decorative Header Accent */}
+                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500" />
 
-                {/* Room Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-xl font-serif font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
+                    {/* Header: Icon & Category Badge */}
+                    <div className="flex items-center justify-between gap-3 mb-5 pt-1">
+                      <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 border border-blue-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <IconComponent className="w-6 h-6 text-blue-700" />
+                      </div>
+                      <span className="bg-amber-500/15 border border-amber-500/30 text-amber-800 font-bold text-xs uppercase px-3 py-1 rounded-full tracking-wider">
+                        {room.badge}
+                      </span>
+                    </div>
+
+                    {/* Room Title & Subtitle */}
+                    <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
                       {room.title}
                     </h3>
-                    <p className="text-xs text-blue-700 font-semibold mb-3">{room.subTitle}</p>
+                    <p className="text-xs text-blue-700 font-semibold mt-1 mb-4">
+                      {room.subTitle}
+                    </p>
                     
+                    {/* Room Description */}
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
                       {room.description}
                     </p>
 
                     {/* Features List */}
-                    <div className="space-y-2 border-t border-slate-100 pt-4 mb-6">
-                      <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Key Amenities:</p>
-                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-700">
-                        {room.features.slice(0, 6).map((feature, i) => (
-                          <div key={i} className="flex items-center gap-1.5">
-                            <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                    <div className="border-t border-slate-100 pt-5 mb-6">
+                      <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+                        Key Amenities & Inclusions:
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700">
+                        {room.features.map((feature, i) => (
+                          <div key={i} className="flex items-center gap-2">
+                            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
                             <span className="truncate">{feature}</span>
                           </div>
                         ))}
@@ -82,7 +88,7 @@ export default function Rooms({ onOpenBooking }) {
                   </div>
 
                   {/* Booking Buttons */}
-                  <div className="grid grid-cols-2 gap-2 pt-2">
+                  <div className="grid grid-cols-2 gap-2.5 pt-4 border-t border-slate-100">
                     <button
                       onClick={() => handleBookRoomWhatsApp(room.title)}
                       className="gold-gradient-bg text-royal-950 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 hover:shadow-lg transition-transform active:scale-95"
@@ -99,10 +105,11 @@ export default function Rooms({ onOpenBooking }) {
                       <span>Call Reception</span>
                     </a>
                   </div>
+
                 </div>
-              </div>
-            </AnimatedSection>
-          ))}
+              </AnimatedSection>
+            );
+          })}
         </div>
 
         {/* Stay Information Notice */}

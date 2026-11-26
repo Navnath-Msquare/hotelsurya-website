@@ -52,7 +52,6 @@ export const roomCategories = [
     id: "deluxe-ac",
     title: "Deluxe Executive Room",
     subTitle: "Ideal for Solo Travelers & Business Executives",
-    image: "/hotel-surya/room-deluxe.jpg",
     description: "Elegant, modern air-conditioned room tailored for solo travelers, business executives, and couples seeking premium comfort in the heart of Nanded.",
     features: ["Air Conditioning", "King Size Bed", "High-Speed Wi-Fi", "Smart LED TV", "Modern Attached Bath", "24/7 Hot Water", "Complimentary Toiletries", "Daily Housekeeping", "24/7 Room Service"],
     badge: "Most Popular"
@@ -61,7 +60,6 @@ export const roomCategories = [
     id: "super-deluxe",
     title: "Super Deluxe Room",
     subTitle: "Spacious Luxury, Premium Ambience & Work Desk",
-    image: "/hotel-surya/room-super-deluxe.jpg",
     description: "Spacious luxury sanctuary featuring plush bedding, tasteful modern interiors, work desk, and ambient lighting for a restful stay.",
     features: ["Premium AC", "Custom King Mattress", "Fast Free Wi-Fi", "43\" HD Smart TV", "Tea/Coffee Maker", "Work Station & Seating", "Complimentary Mineral Water", "Premium Bath Linens", "Rapid Room Service"],
     badge: "Premium Comfort"
@@ -70,7 +68,6 @@ export const roomCategories = [
     id: "family-suite",
     title: "Grand Family Suite",
     subTitle: "Designed for Families & Hazur Sahib Pilgrims",
-    image: "/hotel-surya/room-family-suite.jpg",
     description: "Designed for families, pilgrims visiting Hazur Sahib, and group travelers. Offers generous living space, multiple sleeping arrangements, and hospitality.",
     features: ["Multiple Bedding Options", "Living & Seating Area", "Dual AC Controls", "High-Speed Wi-Fi", "Large Wardrobe", "Refrigerator / Minibar", "24-Hour Hot/Cold Water", "Priority Room Service", "Free Car Parking"],
     badge: "Ideal for Families"
